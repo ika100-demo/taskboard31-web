@@ -17,12 +17,14 @@ tasks:
     covers: [AC-001.1, AC-001.2, AC-001.6]
     parallel_safe: true
     depends_on: [t1]
+    done: true
   - id: t3
     title: Add the create server action, the TaskForm and the contract adapter
     files: [app/actions.ts, app/_components/task-form.tsx, tests/contract/adapter.ts]
     covers: [AC-001.3, AC-001.4, AC-001.5, AC-001.7, AC-001.8]
     parallel_safe: true
     depends_on: [t1]
+    done: true
   - id: t4
     title: Turn the start page into the task board
     files: [app/_components/task-board.tsx, app/page.tsx, app/_components/feature-card.tsx, app/_components/icons.tsx, tests/page.test.tsx, e2e/home.spec.ts]
