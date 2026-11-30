@@ -104,10 +104,12 @@ describe("listTasks", () => {
   });
 
   it("AC-001.6 passes a 5 s abort signal and does not retry", async () => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
     fetchMock.mockRejectedValue(new DOMException("timed out", "TimeoutError"));
     const { listTasks } = await import("@/lib/tasks/api");
     expect(await listTasks()).toEqual({ ok: false });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(timeout).toHaveBeenCalledWith(5000);
     const init = fetchMock.mock.calls[0][1] as RequestInit;
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
@@ -182,10 +184,12 @@ describe("createTask", () => {
   });
 
   it("AC-001.7 never retries and passes a 5 s abort signal", async () => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
     fetchMock.mockRejectedValue(new DOMException("timed out", "TimeoutError"));
     const { createTask } = await import("@/lib/tasks/api");
     expect(await createTask({ title: "x", due_date: null })).toEqual({ kind: "failed", form: SAVE_FAILED });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(timeout).toHaveBeenCalledWith(5000);
     expect((fetchMock.mock.calls[0][1] as RequestInit).signal).toBeInstanceOf(AbortSignal);
   });
 });

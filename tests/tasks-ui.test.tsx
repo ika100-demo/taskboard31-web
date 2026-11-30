@@ -297,11 +297,20 @@ describe("task board", () => {
     expect(screen.getByRole("status")).toHaveTextContent(LOAD_FAILED);
   });
 
-  it("AC-001.8 only talks to the server: no fetch from the browser reaches API_URL directly", async () => {
-    const { TaskBoard } = await import("@/app/_components/task-board");
-    fetchMock.mockResolvedValue(reply(201, { id: "1", title: "x", due_date: null }));
-    render(<TaskBoard initialTasks={[]} loadFailed={false} />);
-    // The client components must call the server action, never the API: the board renders without any fetch.
+  it("AC-001.8 client components never fetch or know the API: no direct call, no API_URL, no api import", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { TaskForm } = await import("@/app/_components/task-form");
+    const action = vi.fn().mockResolvedValue({ kind: "created", task: { id: "1", title: "x", due_date: null } });
+    render(<TaskForm onCreated={() => {}} action={action} />);
+    fill("x");
+    submit();
+    await waitFor(() => expect(action).toHaveBeenCalled());
     expect(fetchMock).not.toHaveBeenCalled();
+    for (const file of ["task-form", "task-board", "task-list"]) {
+      const src = readFileSync(`${process.cwd()}/app/_components/${file}.tsx`, "utf8");
+      expect(src, file).not.toMatch(/API_URL/);
+      expect(src, file).not.toMatch(/lib\/tasks\/api/);
+      expect(src, file).not.toMatch(/\bfetch\s*\(/);
+    }
   });
 });
