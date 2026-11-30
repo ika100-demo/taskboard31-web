@@ -1,7 +1,7 @@
 ---
 spec_id: 001-show-and-create-tasks-on-the-start-page
 title: Show and create tasks on the start page
-status: approved
+status: building
 priority: P1
 shape: web-nextjs
 parent: ika100-demo/taskboard31-gitops:001-persistent-tasks-in-postgres-with-web-ui
@@ -161,3 +161,4 @@ server actions or a route handler), never from the browser.
 
 - 2026-11-30 created from the system plan, with its criteria (spec 147)
 - 2026-11-30 approved
+- 2026-11-30 building
