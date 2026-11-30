@@ -10,6 +10,7 @@ tasks:
     covers: [AC-001.3, AC-001.4, AC-001.5, AC-001.6, AC-001.7, AC-001.8]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add the TaskList component and the board styles
     files: [app/_components/task-list.tsx, app/globals.css]
